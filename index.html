@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Maria, Mi Chiquilla Peshosha 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255,255,255,0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin: 20px 0;
+            opacity: 0.95;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .love-letter {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: slideUp 1.5s ease;
+            line-height: 1.8;
+            font-size: 1.2em;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+            padding: 20px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.1s; }
+        .photo-card:nth-child(2) { animation-delay: 0.2s; }
+        .photo-card:nth-child(3) { animation-delay: 0.3s; }
+        .photo-card:nth-child(4) { animation-delay: 0.4s; }
+        .photo-card:nth-child(5) { animation-delay: 0.5s; }
+        .photo-card:nth-child(6) { animation-delay: 0.6s; }
+        .photo-card:nth-child(7) { animation-delay: 0.7s; }
+        .photo-card:nth-child(8) { animation-delay: 0.8s; }
+        .photo-card:nth-child(9) { animation-delay: 0.9s; }
+        .photo-card:nth-child(10) { animation-delay: 1s; }
+        .photo-card:nth-child(11) { animation-delay: 1.1s; }
+        .photo-card:nth-child(12) { animation-delay: 1.2s; }
+        .photo-card:nth-child(13) { animation-delay: 1.3s; }
+        .photo-card:nth-child(14) { animation-delay: 1.4s; }
+        .photo-card:nth-child(15) { animation-delay: 1.5s; }
+        .photo-card:nth-child(16) { animation-delay: 1.6s; }
+        .photo-card:nth-child(17) { animation-delay: 1.7s; }
+        .photo-card:nth-child(18) { animation-delay: 1.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 15px;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hearts {
+            text-align: center;
+            font-size: 2em;
+            margin: 30px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .countdown {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: slideUp 2s ease;
+        }
+
+        .countdown h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .time-display {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffb3d9;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.3em;
+            animation: fadeIn 3s ease;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas de fondo -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Música de fondo -->
+    <audio id="backgroundMusic" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>🎉 ¡Feliz Cumpleaños Mi Amor! 🎉</h1>
+            <p class="subtitle">A la mujer más hermosa del mundo 💕</p>
+        </div>
+
+        <!-- Carta de amor -->
+        <div class="love-letter">
+            <p>Mi amor hermosa,</p>
+            <br>
+            <p>Hoy celebras un año más de vida, y yo celebro cada momento que he compartido contigo. No puedo expresar con palabras cuánto te amo y cuánto significa para mí tenerte a mi lado.</p>
+            <br>
+            <p>Cada día contigo es un regalo, cada sonrisa tuya ilumina mi mundo, y cada momento juntos se convierte en un recuerdo que atesoro en mi corazón. Eres mi todo, mi razón de ser feliz, mi inspiración.</p>
+            <br>
+            <p>Y lo más emocionante es pensar que dentro de 2 meses cumpliremos nuestro primer año juntos como novios. Un año lleno de amor, risas, aventuras y momentos inolvidables. Estoy tan agradecido por cada segundo a tu lado.</p>
+            <br>
+            <p>Te amo con todo mi corazón, hoy y siempre. Que este nuevo año de tu vida esté lleno de alegría, amor, y que todos tus sueños se hagan realidad. Yo estaré aquí, a tu lado, celebrando cada uno de tus logros.</p>
+            <br>
+            <p style="text-align: right;">Con todo mi amor,<br>Tu novio: Alejandro que te ama infinitamente 💕</p>
+        </div>
+
+        <div class="hearts">💖 💝 💗 💓 💕 💞 💘</div>
+
+        <!-- Galería de fotos -->
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="Imagen 1.jpeg" alt="Nuestros momentos">
+                <div class="photo-caption">Juntos y felices ❤️</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 2.jpeg" alt="Sonrisas compartidas">
+                <div class="photo-caption">Tu sonrisa ilumina mi vida 😊</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 3.jpeg" alt="Amor verdadero">
+                <div class="photo-caption">Cada momento es especial 💕</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 4.jpeg" alt="Momentos mágicos">
+                <div class="photo-caption">Contigo todo es mejor 🌟</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 5.jpeg" alt="Ternura">
+                <div class="photo-caption">Mi amor, mi todo 💖</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 6.jpeg" alt="Felicidad">
+                <div class="photo-caption">Hello Kitty y tú = Perfección 🎀</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 7.jpeg" alt="Aventuras">
+                <div class="photo-caption">Juntos en cada aventura 🌊</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 8.png" alt="Atardecer">
+                <div class="photo-caption">Como un atardecer perfecto 🌅</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 9.jpeg" alt="Complicidad">
+                <div class="photo-caption">Mi compañera perfecta 💑</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 10.jpeg" alt="Belleza">
+                <div class="photo-caption">Simplemente hermosa 🌹</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 11.jpeg" alt="Espontaneidad">
+                <div class="photo-caption">Amo cada detalle de ti 💝</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 12.jpeg" alt="Diversión">
+                <div class="photo-caption">Junto a ti todo es divertido 🎉</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 13.jpeg" alt="Celebrando">
+                <div class="photo-caption">Celebrando cada evento a tu lado 💖 </div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 14.jpeg" alt="Cariño">
+                <div class="photo-caption">Tu cariño lo es todo para mí 💞</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 15.jpeg" alt="Recuerdos">
+                <div class="photo-caption">Cada foto, un tesoro 📸</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 16.jpeg" alt="Juegos">
+                <div class="photo-caption">Compartiendo todo contigo 🎨</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 17.jpeg" alt="Navidad">
+                <div class="photo-caption">Navidad contigo es mágica 🎄</div>
+            </div>
+            <div class="photo-card">
+                <img src="Imagen 18.jpeg" alt="Amor">
+                <div class="photo-caption">Te amo infinitamente 💕</div>
+            </div>
+        </div>
+
+        <!-- Cuenta regresiva para el aniversario -->
+        <div class="countdown">
+            <h2>🎊 Próxima Celebración 🎊</h2>
+            <p>Nuestro primer aniversario en:</p>
+            <div class="time-display" id="countdown"></div>
+        </div>
+
+        <div class="hearts">💖 💝 💗 💓 💕 💞 💘</div>
+
+        <!-- Pie de página -->
+        <div class="footer">
+            <p>Te amo hoy, mañana y siempre 💕</p>
+            <p>Eres y serás siempre el amor de mi vida ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Reproducir música automáticamente
+        window.addEventListener('load', function() {
+            const music = document.getElementById('backgroundMusic');
+            music.volume = 0.3; // Volumen al 30% para que no sea muy fuerte
+            
+            // Intentar reproducir automáticamente
+            music.play().catch(function(error) {
+                // Si el navegador bloquea la reproducción automática, 
+                // reproducir al hacer clic en cualquier parte
+                document.body.addEventListener('click', function() {
+                    music.play();
+                }, { once: true });
+            });
+        });
+
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear corazones flotantes
+        const heartsContainer = document.getElementById('floatingHearts');
+        const heartEmojis = ['💖', '💕', '💗', '💓', '💝', '💘'];
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 13000);
+        }
+
+        setInterval(createFloatingHeart, 1000);
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+
+        // Contador progresivo hacia el aniversario (63 días total)
+        const startDate = new Date('2025-10-20T19:02:00'); // Fecha de hoy a las 7:02 PM (su cumpleaños)
+        const totalDays = 63;
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diffTime = now - startDate;
+            const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const daysRemaining = totalDays - daysPassed;
+            
+            if (daysRemaining > 0) {
+                const hours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').innerHTML = 
+                    `${daysRemaining} días ${23-hours} hrs ${59-minutes} min ${60-seconds} seg`;
+            } else {
+                document.getElementById('countdown').innerHTML = 
+                    '🎉 ¡Hoy es nuestro aniversario! 🎉';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
